@@ -1,0 +1,16 @@
+{
+  "benchmarkName": "buggy-repository-name",
+  "notes": "Known bugs prepared before running the AI agent.",
+  "knownIssues": [
+    {
+      "id": "BUG-1",
+      "filePath": "src/example.js",
+      "category": "correctness",
+      "lineStart": 10,
+      "lineEnd": 10,
+      "title": "Known incorrect calculation",
+      "evidence": "return subtotal + 1",
+      "expectedRepair": "Return the correct subtotal without the extra increment."
+    }
+  ]
+}

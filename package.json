@@ -1,0 +1,28 @@
+{
+  "name": "coding-ai",
+  "version": "4.10.2",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "dev:stable": "node --env-file=.env src/server.js",
+    "docker:profiles": "node scripts/dockerToolchainProfiles.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@babel/parser": "^8.0.4",
+    "@google/genai": "^2.16.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "helmet": "^8.3.0",
+    "mongodb": "^7.5.0",
+    "multer": "^2.2.0",
+    "unzipper": "^0.12.5",
+    "zod": "^4.4.3"
+  },
+  "type": "module"
+}

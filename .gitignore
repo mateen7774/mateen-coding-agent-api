@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+logs/
+
+# Temporary repository processing
+uploads/
+workspaces/
+outputs/
+temp/
+
+# Test coverage
+coverage/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+# Current application storage root
+storage/
