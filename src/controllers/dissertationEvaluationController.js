@@ -11,6 +11,10 @@ import {
   listEfficiencyComparisons,
   summariseEfficiencyComparisons,
 } from "../services/repositoryEfficiencyComparisonService.js";
+import {
+  listAblationStudies,
+  summariseAblationStudies,
+} from "../services/repositoryAblationStudyService.js";
 
 /**
  * Single authenticated read model for the Dissertation Evaluation screen.
@@ -26,10 +30,11 @@ export async function getDissertationEvaluationResultsController(req, res, next)
     const repositoryId = String(req.query?.repositoryId ?? "").trim() || null;
     const analysisId = String(req.query?.analysisId ?? "").trim() || null;
 
-    const [experiments, benchmarks, efficiencyComparisons] = await Promise.all([
+    const [experiments, benchmarks, efficiencyComparisons, ablationStudies] = await Promise.all([
       listRepositoryEvaluationExperiments({ ownerUserId }),
       listBenchmarkEvaluations({ ownerUserId }),
       listEfficiencyComparisons({ ownerUserId, repositoryId, analysisId }),
+      listAblationStudies({ ownerUserId, repositoryId, analysisId }),
     ]);
 
     return res.status(200).json({
@@ -48,6 +53,8 @@ export async function getDissertationEvaluationResultsController(req, res, next)
           analysisId,
           efficiencyComparisonScope:
             repositoryId || analysisId ? "current-analysis" : "all-user-comparisons",
+          ablationScope:
+            repositoryId || analysisId ? "current-analysis" : "all-user-ablation-studies",
         },
         evaluation: {
           experimentCount: experiments.length,
@@ -63,6 +70,11 @@ export async function getDissertationEvaluationResultsController(req, res, next)
           comparisonCount: efficiencyComparisons.length,
           summary: summariseEfficiencyComparisons(efficiencyComparisons),
           comparisons: efficiencyComparisons,
+        },
+        ablation: {
+          studyCount: ablationStudies.length,
+          summary: summariseAblationStudies(ablationStudies),
+          studies: ablationStudies,
         },
       },
     });
